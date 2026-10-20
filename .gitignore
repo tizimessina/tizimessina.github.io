@@ -44,3 +44,6 @@ src/plugins/impeccable-live.client.ts
 .claude/
 PRODUCT.md
 DESIGN.md
+
+# Original personal photos (full size, may carry metadata): kept local only
+public/img/personal-images/
