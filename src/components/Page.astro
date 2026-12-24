@@ -1,387 +1,273 @@
 ---
-import { content, links, ageOn, BIRTH_DATE, type Lang } from '../i18n/content';
+import '@fontsource-variable/funnel-display/wght.css';
+import '../styles/global.css';
+import { ageOn, content, formKey, links, type Lang } from '../i18n/content';
 
 interface Props {
   lang: Lang;
 }
-
 const { lang } = Astro.props;
 const t = content[lang];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const asset = (p: string) => base + p.replace(/^\//, '');
-const age = ageOn(new Date());
-const year = new Date().getFullYear();
-const a = t.projects.agroapp;
-const h = t.projects.homelab;
-const running = h.services.filter((s) => s.state === 'running').length;
-const langs = [
-  { code: 'en', label: 'EN', name: 'EN · English', href: base, hreflang: 'en' },
-  { code: 'es', label: 'ES', name: 'ES · Español', href: `${base}es/`, hreflang: 'es-AR' },
-] as const;
+const img = (n: string) => `${base}img/${n}`;
+const other = lang === 'en' ? `${base}es/` : base;
+const site = Astro.site ?? new URL('https://tizimessina.com.ar');
+const hrefEn = new URL(base, site).href;
+const hrefEs = new URL(`${base}es/`, site).href;
+const canonical = lang === 'en' ? hrefEn : hrefEs;
+const f = t.form;
+const aero = ['vuelos', 'inicio', 'aerolineas'];
+const money = (n: string) => `${lang === 'en' ? 'ARS' : '$'}\u00a0${Number(n).toLocaleString(t.htmlLang)}`;
 ---
 
-<a class="skip" href="#main">{t.skip}</a>
-
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="nav__mark" href="#top" aria-label="Tiziano Messina">
-      <span class="nav__glyph" aria-hidden="true"></span>
-      <span class="nav__name">Tiziano Messina</span>
-    </a>
-    <nav class="nav__links" aria-label={t.nav.menu}>
-      <a href="#projects">{t.nav.projects}</a>
-      <a href="#skills">{t.nav.skills}</a>
-    </nav>
-    <div class="nav__end">
-      <nav class="lang" aria-label={t.nav.lang}>
-        {langs.map((l) => (
-          <a href={l.href} hreflang={l.hreflang} lang={l.hreflang} aria-label={l.name} aria-current={l.code === lang ? 'page' : undefined}>
-            {l.label}
-          </a>
-        ))}
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={hrefEn} />
+    <link rel="alternate" hreflang="es-AR" href={hrefEs} />
+    <link rel="alternate" hreflang="x-default" href={hrefEn} />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:image" content={new URL(`${base}og-${lang}.png?v=4`, site).href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content={t.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#b9d3f5" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-locale={t.htmlLang}>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="bar">
+      <a class="who" href="#main">Tiziano Messina</a>
+      <nav>
+        <a class="work" href="#pantalla">{t.nav.work}</a>
+        <a class="wide" href="#sobre-mi">{t.nav.me}</a>
+        <a href={other} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.other}><span class="full">{t.nav.other}</span><span class="abbr">{t.nav.other.slice(0, 2).toUpperCase()}</span></a>
+        <a class="btn small" href="#contacto">{t.nav.write}</a>
       </nav>
-      <a class="btn btn--primary btn--sm nav__contact" href="#contact">{t.nav.contact}</a>
-    </div>
-  </div>
-</header>
+    </header>
 
-<main id="main" tabindex="-1">
-  <!-- Hero -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap me-scene">
-      <div class="me-scene__text">
-        <h1 id="hero-title" class="hero__title">
-          <span class="nowrap">{t.hero.headline[0]}{' '}<span class="agro-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10" /><path d="M10 20c5.5-2.5.8-6.4 3-10" /><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></svg></span></span>{' '}
-          {t.hero.headline[1]}{' '}
-          <span class="nowrap"><span class="lab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="1.6" /><rect x="3" y="13.5" width="18" height="7" rx="1.6" /><path d="M7 7h5M7 17h5" /><circle class="led" cx="17" cy="7" r="1.3" stroke="none" /><circle class="led" cx="17" cy="17" r="1.3" stroke="none" /></svg></span>{' '}{t.hero.headline[2]}</span>
-        </h1>
-
-        <div class="hero__id">
-          <p class="hero__name">
-            {t.hero.name}<span class="hero__age">, <data value={age} data-age data-birth={BIRTH_DATE}>{age}</data> {t.hero.ageUnit}</span>
-          </p>
-          <p class="hero__role">{t.hero.role}</p>
-          <p class="hero__status"><span class="hero__dot" aria-hidden="true"></span>{t.hero.status}</p>
-          <p class="hero__facts">{t.hero.facts}</p>
-        </div>
-
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="#projects">
-            {t.hero.primary}
-            <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" /></svg>
-          </a>
-          <span class="email">
-            <a class="email__link" href={`mailto:${links.email}`}>{links.email}</a>
-            <button class="email__copy" type="button" data-copy={links.email} data-copied={t.hero.copied} data-failed={t.hero.copyFailed} aria-label={t.hero.copy}>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3.5V9A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
-              <span class="email__done" aria-live="polite"></span>
-            </button>
-          </span>
-          <span class="profiles">
-            <a class="link" href={links.linkedin} rel="me">LinkedIn</a>
-            <a class="link" href={links.github} rel="me">GitHub</a>
-          </span>
-        </div>
-      </div>
-      <figure class="me-scene__photo"><img src={asset('/img/me.webp')} width="880" height="1100" alt={t.hero.photoAlt} fetchpriority="high" /></figure>
-    </div>
-
-    <!-- Both projects at once, each a door into its section -->
-    <div class="stage">
-      <div class="wrap">
-        <ul class="showcase" role="list" aria-label={t.showcase.label}>
-          {t.showcase.items.map((item, i) => (
-            <li class={`showcase__item showcase__item--${item.id}`}>
-              <a class="showcase__link" href={`#p-${item.id}`}>
-                <div class="frame">
-                  <div class="frame__bar" aria-hidden="true"><span class="frame__label">{item.frame}</span><span class="frame__tag">{item.tag}</span></div>
-                  <picture>
-                    <source media="(max-width: 47.99rem)" srcset={asset(item.mobile.src)} width={item.mobile.w} height={item.mobile.h} />
-                    <img
-                      src={asset(item.shot.src)}
-                      width={item.shot.w}
-                      height={item.shot.h}
-                      alt={item.alt}
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  </picture>
-                </div>
-                <span class="showcase__meta">
-                  <span class="showcase__name">{item.name}<svg class="showcase__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
-                  <span class="showcase__caption">{item.caption}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <div class="wrap">
-      <header class="section__head">
-        <h2 id="projects-title" class="section__title">{t.projects.heading}</h2>
-        <p class="section__intro">{t.projects.intro}</p>
-      </header>
-
-      <article class="project reveal" aria-labelledby="p-agroapp">
-        <div class="project__text">
-          <h3 id="p-agroapp" class="project__name">{a.name}</h3>
-          <p class="project__summary">{a.summary}</p>
-          <ul class="points" role="list">
-            {a.points.map((p) => <li>{p}</li>)}
-          </ul>
-          <p class="project__credit">{a.credit}</p>
-          <div class="project__links">
-            {a.links.filter((l) => l.primary).map((l) => (
-              <a class="btn btn--primary" href={l.href}>
-                {l.label}
-                <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
-              </a>
-            ))}
-            <span class="project__more">
-              {a.links.filter((l) => !l.primary).map((l) => (
-                <a class="link" href={l.href}>
-                  {l.label}
-                  <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
-                </a>
-              ))}
-            </span>
+    <main id="main">
+      <section class="apart" data-apart>
+        <div class="steps">
+          <div class="step first" data-step>
+            <h1>{t.h1}</h1>
+            <p>{t.lead}</p>
+            <p class="iam">{t.who}</p>
+            <div class="actions">
+              <a class="btn" href="#pantalla">{t.open}</a>
+              <a class="btn light" href="#contacto">{t.nav.write}</a>
+            </div>
           </div>
+          {t.layers.map((l, i) => (
+            <div class="step" id={l.id} data-step>
+              <h2>{l.name}</h2>
+              <p>{l.text}</p>
+              <p class="tech">{l.tech}</p>
+              {i === 0 && links.argos && <a class="link" href={links.argos}>{t.visit}</a>}
+            </div>
+          ))}
         </div>
-        <div class="project__visual">
-          <div class="plate">
-            <div class="frame">
-              <div class="frame__bar" aria-hidden="true"><span class="frame__label">{a.visual.label}</span></div>
-              <picture>
-                <source media="(max-width: 47.99rem)" srcset={asset(a.visual.mobile.src)} width={a.visual.mobile.w} height={a.visual.mobile.h} />
-                <img src={asset(a.visual.src)} width={a.visual.w} height={a.visual.h} alt={a.visual.alt} loading="lazy" decoding="async" />
-              </picture>
+
+        <div class="stage" data-stage>
+          <div class="stack">
+            <article class="sheet screen" data-sheet>
+              <i class="pin" data-pin></i>
+              <picture><source media="(max-width: 40rem)" srcset={img('argos-m.webp')} /><img src={img('argos.webp')} width="1824" height="839" alt={t.panelAlt} fetchpriority="high" /></picture>
+              <small class="chip">{t.sample}</small>
+            </article>
+
+            <article class="sheet rules" data-sheet>
+              <i class="pin" data-pin></i>
+              <div class="calc">
+                <div class="calc-top">
+                  <label for="price">{t.calc.price}<small>{t.calc.item}</small></label>
+                  <b data-price></b>
+                </div>
+                <input id="price" type="range" min="80000" max="130000" step="500" value="89000" data-range />
+                <div class="split" data-split aria-hidden="true">
+                  {t.calc.parts.map((_, i) => <span data-seg={i} />)}
+                  <span class="rest" data-seg="6"></span>
+                </div>
+                <dl class="parts">
+                  {t.calc.parts.map((p, i) => <div><dt><i data-key={i}></i>{p}</dt><dd data-part={i}></dd></div>)}
+                </dl>
+                <p class="result"><span data-word data-left={t.calc.left} data-lose={t.calc.lose}>{t.calc.lose}</span> <b data-result></b><small>{t.calc.note}</small></p>
+              </div>
+            </article>
+
+            <article class="sheet data" data-sheet>
+              <i class="pin" data-pin></i>
+              <table>
+                <caption class="sr">{t.data.caption}</caption>
+                <thead><tr>{t.data.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {t.data.days.map((d, i) => <tr class:list={[{ now: i === 3 }]}><th scope="row">{d}</th><td data-rowprice={i}></td><td data-rowresult={i}></td></tr>)}
+                </tbody>
+              </table>
+            </article>
+
+            <article class="sheet server" data-sheet>
+              <i class="pin" data-pin></i>
+              <dl>{t.server.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <p class="alert"><b>{t.server.alert}</b><span data-alert data-bad={t.server.bad} data-ok={t.server.ok}></span></p>
+            </article>
+          </div>
+          <ul class="labels" data-labels>
+            {t.layers.map((l) => <li><a href={`#${l.id}`}>{l.name}<small>{l.tag}</small></a></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="story" id="como-empezo">
+        <div class="wrap">
+          <div>
+            <h2>{t.story.h}</h2>
+            <p>{t.story.p}</p>
+          </div>
+          <dl>{t.story.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </div>
+      </section>
+
+      <section class="lab" id="homelab">
+        <div class="wrap">
+          <h2>{t.lab.h}</h2>
+          <p class="lead">{t.lab.p}</p>
+          <div class="incident">
+            <img src={`${base}img/homelab-status.webp`} width="726" height="432" alt={t.lab.imgAlt} loading="lazy" />
+            <div>
+              <h3>{t.lab.incidentH}</h3>
+              <ol>{t.lab.incident.map(([h, x]) => <li><time>{h}</time><span>{x}</span></li>)}</ol>
+              <p>{t.lab.after} <a class="link" href={links.homelabRepo}>{t.lab.link}</a></p>
             </div>
           </div>
         </div>
-      </article>
+      </section>
 
-      <article class="project project--flip reveal" aria-labelledby="p-homelab">
-        <div class="project__text">
-          <h3 id="p-homelab" class="project__name">{h.name}</h3>
-          <p class="project__summary">{h.summary}</p>
-          <ul class="points" role="list">
-            {h.points.map((p) => <li>{p}</li>)}
-          </ul>
-          <p class="project__credit">{h.credit}</p>
-          <dl class="services">
-            {(['running', 'next', 'planned'] as const).map((state) => (
-              <div class={`services__row svc--${state}`}>
-                <dt>
-                  <span class="svc__dot" aria-hidden="true"></span>
-                  {state === 'running' ? `${running} ${h.servicesLabel}` : h.states[state]}
-                </dt>
-                <dd>{h.services.filter((s) => s.state === state).map((s) => s.name).join(', ')}</dd>
-              </div>
-            ))}
-          </dl>
-          <details class="outage">
-            <summary class="outage__summary">
-              <span class="outage__title">{h.outage.heading}</span>
-              <span class="outage__line">{h.outage.summary}</span>
-              <span class="outage__more">{h.outage.more}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></span>
-            </summary>
-            <dl class="outage__steps">
-              {h.outage.steps.map(([k, v]) => (
-                <div class="outage__step">
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
+      <section class="unit aero" id="aeroeb">
+        <div class="unit-copy">
+          <h2>{t.aero.h}</h2>
+          <p>{t.aero.p}</p>
+          <p>{t.aero.p2}</p>
+          <div class="actions"><a class="btn" href={links.aeroeb}>{t.aero.open}</a><a class="link" href={links.aeroebRepo}>{t.aero.code}</a></div>
+          <div class="pick" role="group" aria-label={t.aero.tabsLabel}>
+            {t.aero.tabs.map((x, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-pick>{x}</button>)}
+          </div>
+        </div>
+        <div class="pile">
+          {aero.map((n, i) => (
+            <div class="leaf" data-pos={i}>
+              <picture><source media="(max-width: 40rem)" srcset={img(`aeroeb-${n}-m.webp`)} /><img src={img(`aeroeb-${n}.webp`)} width="1664" height="998" alt={t.aero.alts[i]} loading="lazy" /></picture>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="unit agro" id="agroapp">
+        <div class="unit-copy">
+          <h2>{t.agro.h}</h2>
+          <p>{t.agro.p}</p>
+          <p class="tech">{t.agro.tech}</p>
+          <div class="actions">{links.agroappLive && <a class="btn light" href={links.agroappLive}>{t.agro.open}</a>}<a class={links.agroappLive ? 'link' : 'btn light'} href={links.agroappRepo}>{t.agro.code}</a></div>
+          {links.agroappLive && <p class="wait">{t.agro.wait}</p>}
+          <div class="pick" role="group" aria-label={t.picker}>
+            {t.agro.tabs.map((x, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-pick>{x}</button>)}
+          </div>
+        </div>
+        <div class="pile">
+          <div class="leaf" data-pos="0">
+            <picture><source media="(max-width: 40rem)" srcset={img('agro-catalogo-m.webp')} /><img src={img('agro-catalogo.webp')} width="1664" height="998" alt={t.agro.alt} loading="lazy" /></picture>
+            <small class="chip high">{t.sample}</small>
+          </div>
+          <div class="leaf order" data-pos="1">
+            <h3>{t.agro.order.h}</h3>
+            <dl>
+              {t.agro.order.rows.map(([q, u, x]) => <div><dt>{q} × {money(u)}</dt><dd>{money(x)}</dd></div>)}
+              <div class="total"><dt>{t.agro.order.total}</dt><dd>{money(t.agro.order.sum)}</dd></div>
             </dl>
-          </details>
-          <div class="project__links">
-            {h.links.filter((l) => l.primary).map((l) => (
-              <a class="btn btn--primary" href={l.href}>
-                {l.label}
-                <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
-              </a>
-            ))}
-            <span class="project__more">
-              {h.links.filter((l) => !l.primary).map((l) => (
-                <a class="link" href={l.href}>
-                  {l.label}
-                  <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
-                </a>
-              ))}
-            </span>
+            <small>{t.sample}</small>
+          </div>
+          <div class="leaf reqs" data-pos="2">
+            <table>
+              <caption class="sr">{t.agro.req.caption}</caption>
+              <thead><tr>{t.agro.req.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{t.agro.req.rows.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+            </table>
+            <small>{t.sample}</small>
           </div>
         </div>
-        <div class="project__visual">
-          <div class="plate plate--stack">
-            {h.visuals.map((v, i) => (
-              <div class={`frame frame--layer frame--layer-${i + 1}`}>
-                <div class="frame__bar" aria-hidden="true"><span class="frame__label">{v.label}</span><span class="frame__tag">{v.tag}</span></div>
-                <picture>
-                  {v.mobile && <source media="(max-width: 47.99rem)" srcset={asset(v.mobile.src)} width={v.mobile.w} height={v.mobile.h} />}
-                  <img src={asset(v.src)} width={v.w} height={v.h} alt={v.alt} loading="lazy" decoding="async" />
-                </picture>
-              </div>
-            ))}
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
+      </section>
 
-  <!-- Skills -->
-  <section class="section section--tint" id="skills" aria-labelledby="skills-title">
-    <div class="wrap">
-      <header class="section__head">
-        <h2 id="skills-title" class="section__title">{t.skills.heading}</h2>
-        <p class="section__intro">{t.skills.intro}</p>
-      </header>
-      <dl class="skills">
-        {t.skills.groups.map((g) => (
-          <div class="skills__row">
-            <dt>
-              <span class="skills__name">{g.name}</span>
-              <span class="skills__proof">{g.proof}</span>
-            </dt>
-            <dd>
-              <ul class="skills__items" role="list">
-                {g.items.map((s) => <li>{s}</li>)}
-              </ul>
-            </dd>
+      <section class="me" id="sobre-mi">
+        <div class="wrap">
+          <img src={`${base}img/me.webp`} width="880" height="1100" alt={t.me.alt} loading="lazy" />
+          <div>
+            <h2>{t.me.h}</h2>
+            <p>{t.me.p.replace('{age}', String(ageOn(new Date())))}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doors" id="contacto">
+        {[t.doors.job, t.doors.biz].map((d, i) => (
+          <div class="door">
+            <h2>{d.h}</h2>
+            <p>{d.p}</p>
+            <div class="actions"><a class="btn" href="#formulario" data-why={i === 0 ? 'job' : 'biz'}>{d.a}</a>{i === 0 && <><a class="link" href={links.linkedin}>LinkedIn</a><a class="link" href={links.github}>GitHub</a></>}</div>
           </div>
         ))}
-      </dl>
-    </div>
-  </section>
+      </section>
 
-  <!-- Contact -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact__in">
-      <h2 id="contact-title" class="contact__title">{t.contact.heading}</h2>
-      <p class="contact__lead">{t.contact.lead}</p>
-      <span class="contact__mailrow">
-        <a class="contact__email" href={`mailto:${links.email}`}>{links.email}</a>
-        <button class="email__copy email__copy--dark" type="button" data-copy={links.email} data-copied={t.hero.copied} data-failed={t.hero.copyFailed} aria-label={t.hero.copy}>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3.5V9A1.5 1.5 0 0 0 4 10.5h1.5" /></svg>
-          <span class="email__done" aria-live="polite"></span>
-        </button>
-      </span>
-      <div class="contact__links">
-        <a class="btn btn--light" href={links.linkedin} rel="me">
-          LinkedIn
-          <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
-        </a>
-        <a class="btn btn--outline-light" href={links.github} rel="me">
-          GitHub
-          <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-</main>
+      <section class="write" id="formulario">
+        <div class="write-side">
+          <h2><span class="on-job">{f.jobH}</span><span class="on-biz">{f.bizH}</span></h2>
+          <p>{f.side}</p>
+        </div>
+        <form
+          data-form
+          action="https://api.web3forms.com/submit"
+          method="post"
+          enctype="multipart/form-data"
+          data-ok={f.ok}
+          data-fail={f.fail}
+          data-sending={f.sending}
+        >
+          <input type="hidden" name="access_key" value={formKey} />
+          <input type="hidden" name="subject" value={t.doors.job.s} data-subject data-job={t.doors.job.s} data-biz={t.doors.biz.s} />
+          <input type="hidden" name="from_name" value="tizimessina.com.ar" />
+          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" autocomplete="off" />
+          <fieldset>
+            <legend>{f.why}</legend>
+            <label><input type="radio" name="motivo" value="Un puesto" id="why-job" checked /><span>{f.job}</span></label>
+            <label><input type="radio" name="motivo" value="Un sistema" id="why-biz" /><span>{f.biz}</span></label>
+          </fieldset>
+          <label class="field">{f.name}<input name="name" type="text" autocomplete="name" maxlength="120" required /></label>
+          <label class="field">{f.email}<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+          <label class="field"><span class="on-job">{f.jobMsg}</span><span class="on-biz">{f.bizMsg}</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+          <button class="btn" type="submit" data-send>{f.send}</button>
+          <p class="status" role="status" data-status></p>
+          <a class="link" href={links.linkedin} data-instead hidden>{f.viaLinkedin}</a>
+          <p class="note">{f.note}</p>
+        </form>
+      </section>
+    </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <span>© <span data-year>{year}</span> Tiziano Messina · {t.footer.place}</span>
-    <span>{t.footer.built}</span>
-  </div>
-</footer>
-
-<script>
-  // Keep the age true after the build date.
-  const ageEl = document.querySelector<HTMLDataElement>('[data-age]');
-  if (ageEl?.dataset.birth) {
-    const [y, m, d] = ageEl.dataset.birth.split('-').map(Number);
-    const now = new Date();
-    let age = now.getFullYear() - y;
-    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age -= 1;
-    ageEl.value = String(age);
-    ageEl.textContent = String(age);
-  }
-
-  const yearEl = document.querySelector('[data-year]');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  // Copy the email address, with a short spoken/visible confirmation.
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const done = btn.querySelector<HTMLElement>('.email__done');
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy!);
-        btn.classList.add('is-copied');
-        if (done) done.textContent = btn.dataset.copied ?? '';
-        setTimeout(() => {
-          btn.classList.remove('is-copied');
-          if (done) done.textContent = '';
-        }, 1800);
-      } catch {
-        // No clipboard (insecure context or denied): select the address and say so.
-        const text = btn.parentElement?.querySelector('a');
-        const sel = window.getSelection();
-        if (text && sel) {
-          const range = document.createRange();
-          range.selectNodeContents(text);
-          sel.removeAllRanges();
-          sel.addRange(range);
-        }
-        if (done) done.textContent = btn.dataset.failed ?? '';
-        setTimeout(() => {
-          if (done) done.textContent = '';
-        }, 3200);
-      }
-    });
-  });
-
-  // Smooth scrolling only for clicks inside the page, never on arrival.
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href')!.slice(1);
-      const target = id ? document.getElementById(id) : null;
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
-      history.pushState(null, '', `#${id}`);
-      if (id === 'main') (target as HTMLElement).focus({ preventScroll: true });
-    });
-  });
-
-  // Language switch: land on the same section in the other language.
-  document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach((a) => {
-    a.addEventListener('click', () => {
-      const ids = ['top', 'projects', 'p-agroapp', 'p-homelab', 'skills', 'contact'];
-      let current = '';
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.3) current = id;
-      }
-      if (current && current !== 'top') a.href = a.href.split('#')[0] + '#' + current;
-    });
-  });
-
-  // Reveal the project articles as they enter, only when they start below the fold.
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!calm && !location.hash && 'IntersectionObserver' in window) {
-    const els = [...document.querySelectorAll<HTMLElement>('.reveal')].filter(
-      (el) => el.getBoundingClientRect().top > window.innerHeight,
-    );
-    const io = new IntersectionObserver(
-      (records) => {
-        for (const r of records) {
-          if (!r.isIntersecting) continue;
-          r.target.classList.add('is-in');
-          io.unobserve(r.target);
-        }
-      },
-      { rootMargin: '0px 0px -12% 0px' },
-    );
-    for (const el of els) {
-      el.classList.add('is-pending');
-      io.observe(el);
-    }
-  }
-</script>
+    <footer>
+      <span>{t.foot}</span>
+      <span><a href="#formulario">{t.nav.write}</a><a href={links.linkedin}>LinkedIn</a><a href={links.github}>GitHub</a></span>
+    </footer>
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

@@ -5,14 +5,16 @@ export type Lang = 'en' | 'es';
 export const BIRTH_DATE = '2005-05-02';
 
 export const links = {
-  email: 'tizilmessina@icloud.com',
   linkedin: 'https://www.linkedin.com/in/tizianomessina/',
   github: 'https://github.com/tizimessina',
-  agroappRepo: 'https://github.com/JereC4/TP-DSW-2025-3k03-Messina-Costantini-Enrico',
-  agroappLive: 'https://agroapp.dev',
-  agroappApi: 'https://api.agroapp.dev/docs',
   homelabRepo: 'https://github.com/tizimessina/homelab',
-  homelabWriteup: 'https://github.com/tizimessina/homelab/blob/HEAD/pihole/README.md#gotchas--troubleshooting-setup-inicial-2026-09-04',
+  argos: 'https://meli.tga-system.com.ar',
+  aeroeb: 'https://aeroeb.alwaysdata.net',
+  aeroebRepo: 'https://github.com/tizimessina/entornos-graficos-messina-costantini-burgos-beccaria',
+  agroappRepo: 'https://github.com/JereC4/TP-DSW-2025-3k03-Messina-Costantini-Enrico',
+  // Empty while AgroApp's database is down: that hides its "open" button. Put a working URL to bring it back
+  // (it was https://tp-dsw-2025-3k03-messina-costantini.vercel.app).
+  agroappLive: '',
 };
 
 export function ageOn(date: Date): number {
@@ -22,264 +24,174 @@ export function ageOn(date: Date): number {
   return age;
 }
 
-type Service = { name: string; state: 'running' | 'next' | 'planned' };
+// Public Web3Forms access key (safe in client code). Messages reach Tiziano's inbox;
+// the address itself must not appear anywhere on the page or in this code.
+export const formKey = 'eebe93da-9809-4554-8f8a-4499b506dc82';
 
-const img = {
-  agroapp: { src: '/img/agroapp-stage.webp', w: 660, h: 412 },
-  agroappMobile: { src: '/img/agroapp-mobile.webp', w: 640, h: 520 },
-  agroappApi: { src: '/img/agroapp-api.webp', w: 1200, h: 702 },
-  agroappApiMobile: { src: '/img/agroapp-api-mobile.webp', w: 760, h: 540 },
-  status: { src: '/img/homelab-status.webp', w: 726, h: 432 },
-  statusMobile: { src: '/img/homelab-status-mobile.webp', w: 760, h: 246 },
-  pihole: { src: '/img/pihole.webp', w: 1249, h: 718 },
-  piholeMobile: { src: '/img/pihole-mobile.webp', w: 745, h: 125 },
-  portainer: { src: '/img/portainer.webp', w: 1800, h: 720 },
-};
-
-// The running count everywhere (captions, services line) derives from this list.
-const services: Service[] = [
-  { name: 'Pi-hole + Unbound', state: 'running' },
-  { name: 'Caddy', state: 'running' },
-  { name: 'Uptime Kuma', state: 'running' },
-  { name: 'Portainer', state: 'running' },
-  { name: 'Samba', state: 'running' },
-  { name: 'AgroApp', state: 'running' },
-  { name: 'Backups', state: 'next' },
-  { name: 'Gitea', state: 'planned' },
-  { name: 'WireGuard', state: 'planned' },
-];
-const running = services.filter((s) => s.state === 'running').length;
-
-const en = {
-  htmlLang: 'en',
-  locale: 'en_US',
-  title: 'Tiziano Messina · Software & infrastructure',
-  description:
-    'Tiziano Messina, 4th-year Information Systems Engineering student at UTN Rosario, Argentina, open to a first junior role. I build software and run it on my own servers.',
-  skip: 'Skip to content',
-  nav: { projects: 'Projects', skills: 'Skills', contact: 'Contact', menu: 'Sections', lang: 'Language' },
-  hero: {
-    headline: ['I build', 'software and run it on my own', 'servers.'],
-    name: 'Tiziano Messina',
-    ageUnit: 'years old',
-    role: 'Information Systems Engineering student, 4th year at UTN Rosario, Argentina',
-    status: 'Open to my first junior role',
-    facts: 'Graduating 2027 · Remote, hybrid or on-site in Rosario · English B2',
-    primary: 'See projects',
-    copy: 'Copy email',
-    copied: 'Copied',
-    copyFailed: 'Selected, copy it by hand',
-    photoAlt: 'Photo of Tiziano Messina',
-  },
-  showcase: {
-    label: 'The two projects',
-    items: [
-      {
-        id: 'agroapp',
-        name: 'AgroApp',
-        caption: 'Full-stack web app, live at agroapp.dev',
-        frame: 'agroapp.dev',
-        tag: 'live',
-        shot: img.agroapp,
-        mobile: img.agroappMobile,
-        alt: 'AgroApp home page: “El contratista que tu campo necesita, a un click”, with featured rural services priced per hectare.',
-      },
-      {
-        id: 'homelab',
-        name: 'Homelab',
-        caption: `${running} services running on a 2014 PC, outages included`,
-        frame: 'uptime-kuma',
-        tag: '6 up · 0 down', // what the screenshot shows
-        shot: img.status,
-        mobile: img.statusMobile,
-        alt: 'Uptime Kuma: 6 monitors up, 0 down, and the latest events, Pi-hole and AgroApp back up.',
-      },
-    ],
-  },
-  projects: {
-    heading: 'Projects',
-    intro: 'Two things I built and still run.',
-    agroapp: {
-      name: 'AgroApp',
-      summary: 'Connects agricultural producers with rural contractors, with services priced per hectare.',
-      points: [
-        'Contractors publish services; producers find nearby ones, request work and rate the job.',
-        'A monorepo with a typed REST API, a web front end and one shared database schema.',
-        'Unit, integration and Playwright end-to-end tests. The whole stack starts with one docker compose command.',
-      ],
-      credit: 'Team project for the DSW 2025 course at UTN Rosario, built with Jeremías Costantini.',
-      links: [
-        { label: 'Open agroapp.dev', href: links.agroappLive, primary: true },
-        { label: 'API docs', href: links.agroappApi },
-        { label: 'Source code', href: links.agroappRepo },
-      ],
-      visual: { ...img.agroappApi, mobile: img.agroappApiMobile, label: 'api.agroapp.dev/docs', alt: 'AgroApp API documentation in Swagger: version 2.0.0, JWT authentication, and auth endpoints such as POST /auth/login and GET /auth/me.' },
-    },
-    homelab: {
-      name: 'Homelab',
-      summary: 'My own infrastructure, on a recycled 2014 all-in-one with a Celeron J1800 and 4 GB of RAM.',
-      points: [
-        'Private DNS for the whole house, blocking 240,687 ad and tracking domains.',
-        'HTTPS for every service through its own certificate authority. AgroApp runs behind it with no ports exposed.',
-        'Alerts on my phone when something breaks, and every real outage is diagnosed and written up in the repo.',
-      ],
-      credit: 'Personal project, still growing.',
-      outage: {
-        heading: 'One outage, start to finish',
-        summary: 'DNS went down for every device in the house. Pi-hole was quietly ignoring normal home-network traffic; one setting fixed it, and it’s now pinned in the config.',
-        more: 'Show the four steps',
-        steps: [
-          ['Symptom', 'Every device on the home network timed out on DNS.'],
-          ['Ruled out', 'A manual DNS setting on the client, the router’s client isolation (tcpdump showed the packets arriving) and Docker’s NAT rules.'],
-          ['Cause', 'Pi-hole starts with listeningMode LOCAL, which silently drops queries it doesn’t see as local, including normal LAN traffic NAT-ed through Docker. The FTL log said so: “ignoring query from non-local network”.'],
-          ['Fix', 'Switched to listeningMode ALL, then pinned it in the compose file so it survives recreating the container.'],
-        ] as [string, string][],
-      },
-      states: { running: 'Running', next: 'Next', planned: 'Planned' },
-      servicesLabel: 'running',
-      services,
-      links: [
-        { label: 'Source code', href: links.homelabRepo },
-        { label: 'Full write-up (in Spanish)', href: links.homelabWriteup },
-      ],
-      visuals: [
-        { ...img.pihole, mobile: img.piholeMobile, label: 'pihole', tag: '240,687 blocked', alt: 'Pi-hole dashboard: 46,019 queries, 5,948 blocked, 240,687 domains on lists.' },
-        { ...img.portainer, mobile: undefined, label: 'portainer', tag: '6 stacks', alt: 'Portainer stacks list: agroapp, caddy, pihole, portainer, samba and uptime-kuma.' },
-      ],
-    },
-  },
-  skills: {
-    heading: 'Skills & education',
-    intro: 'Grouped by where you can see them working.',
-    groups: [
-      { name: 'AgroApp', proof: 'Built a full-stack app with', items: ['TypeScript', 'React', 'Node.js + Express', 'Prisma + MySQL', 'Vite + Tailwind CSS', 'Playwright', 'Git'] },
-      { name: 'Homelab', proof: 'Run my own servers with', items: ['Linux (Ubuntu Server)', 'Docker + Compose', 'DNS: Pi-hole, Unbound', 'Caddy', 'Uptime Kuma', 'Shell'] },
-      { name: 'UTN Rosario', proof: 'Information Systems Engineering, subjects so far', items: ['Databases', 'Operating systems', 'Networks', 'Systems analysis & design', 'Object-oriented programming'] },
-    ],
-  },
-  contact: {
-    heading: 'Hiring a junior?',
-    lead: 'I’m looking for my first role in software or infrastructure. Write me about a position, an interview or anything on this page.',
-  },
-  footer: { place: 'Rosario, Argentina', built: 'Built with Astro.' },
-  ogAlt: 'Tiziano Messina, Information Systems Engineering student at UTN Rosario, open to a first junior role.',
-};
-
-type Content = typeof en;
-
-const es: Content = {
+const es = {
   htmlLang: 'es-AR',
   locale: 'es_AR',
-  title: 'Tiziano Messina · Software e infraestructura',
-  description:
-    'Tiziano Messina, estudiante de 4.º año de Ingeniería en Sistemas de Información en la UTN Rosario, Argentina, buscando su primer trabajo junior. Desarrollo software y lo corro en mis propios servidores.',
+  ogAlt: 'Hago el sistema entero. Tiziano Messina, estudiante de Ingeniería en Sistemas en la UTN Rosario, con las cuatro capas de Argos separadas.',
+  title: 'Tiziano Messina · Hago el sistema entero',
+  description: 'Tiziano Messina, estudiante de Ingeniería en Sistemas en la UTN Rosario. Hago sistemas completos, de la pantalla al servidor. Argos, AeroEB, AgroApp y mi homelab.',
   skip: 'Ir al contenido',
-  nav: { projects: 'Proyectos', skills: 'Habilidades', contact: 'Contacto', menu: 'Secciones', lang: 'Idioma' },
-  hero: {
-    headline: ['Desarrollo', 'software y lo corro en mis propios', 'servidores.'],
-    name: 'Tiziano Messina',
-    ageUnit: 'años',
-    role: 'Estudiante de Ingeniería en Sistemas de Información, cursando 4.º año en la UTN Rosario, Argentina',
-    status: 'Buscando mi primer trabajo junior',
-    facts: 'Me recibo en 2027 · Remoto, híbrido o presencial en Rosario · Inglés B2',
-    primary: 'Ver proyectos',
-    copy: 'Copiar email',
-    copied: 'Copiado',
-    copyFailed: 'Seleccionado, copialo a mano',
-    photoAlt: 'Foto de Tiziano Messina',
-  },
-  showcase: {
-    label: 'Los dos proyectos',
-    items: [
-      {
-        id: 'agroapp',
-        name: 'AgroApp',
-        caption: 'App web full-stack, en línea en agroapp.dev',
-        frame: 'agroapp.dev',
-        tag: 'en línea',
-        shot: img.agroapp,
-        mobile: img.agroappMobile,
-        alt: 'Inicio de AgroApp: “El contratista que tu campo necesita, a un click”, con servicios rurales destacados y su precio por hectárea.',
-      },
-      {
-        id: 'homelab',
-        name: 'Homelab',
-        caption: `${running} servicios andando en una PC de 2014, caídas incluidas`,
-        frame: 'uptime-kuma',
-        tag: '6 arriba · 0 caídos',
-        shot: img.status,
-        mobile: img.statusMobile,
-        alt: 'Uptime Kuma: 6 monitores arriba, 0 caídos, y los últimos eventos, Pi-hole y AgroApp de nuevo arriba.',
-      },
+  nav: { work: 'Proyectos', me: 'Sobre mí', write: 'Escribime', other: 'English', otherLang: 'en' },
+  h1: 'Hago el sistema entero.',
+  lead: 'Este es Argos. Lo hice para que un concesionario sepa qué publicaciones de MercadoLibre le hacen perder plata.',
+  who: 'Soy Tiziano y estudio Ingeniería en Sistemas en la UTN Rosario. Busco mi primer puesto en desarrollo o infraestructura, y también hago sistemas para negocios.',
+  sample: 'Datos de ejemplo',
+  picker: 'Capa al frente',
+  open: 'Desarmar Argos',
+  layers: [
+    { id: 'pantalla', tag: 'React', name: 'Lo que se ve', text: 'Todos los días Argos cruza el stock, los precios, las promociones y la publicidad, y arma una lista con lo que conviene corregir primero.', tech: 'React y TypeScript' },
+    { id: 'reglas', tag: 'Express y TypeScript', name: 'Lo que decide', text: 'Una venta puede perder plata sin que se note. Mové el precio y mirá cuánto queda después del costo, los impuestos, la comisión, el envío y la publicidad.', tech: 'Express y TypeScript' },
+    { id: 'datos', tag: 'PostgreSQL', name: 'Lo que recuerda', text: 'Cada día se guarda una copia completa de publicaciones, precios y ventas, para poder ver qué cambió y desde cuándo.', tech: 'PostgreSQL' },
+    { id: 'servidor', tag: 'Mi homelab', name: 'Donde corre', text: 'En una computadora que tengo en casa. Se entra por un túnel cifrado y con doble factor, y todos los días se hace una copia de seguridad.', tech: 'Docker, Caddy y Cloudflare Tunnel' },
+  ],
+  panelAlt: 'Pantalla de inicio de Argos con datos de ejemplo: 12 publicaciones pierden plata hoy y una lista de tareas para corregirlas.',
+  visit: 'Ver la portada de Argos',
+  calc: { price: 'Precio de venta', item: 'Kit de distribución', parts: ['Costo', 'IVA', 'Comisión', 'Envío', 'Publicidad', 'Impuestos'], left: 'Te queda', lose: 'Perdés', note: 'Números de ejemplo' },
+  data: { head: ['Día (ejemplo)', 'Precio', 'Resultado'], days: ['Hace 3 días', 'Hace 2 días', 'Ayer', 'Hoy, con tu precio'], caption: 'Precio y resultado del kit de distribución, con números de ejemplo' },
+  server: { rows: [['Entrada', 'Cloudflare Tunnel y Caddy'], ['Aplicación', 'Argos en Docker'], ['Base', 'PostgreSQL'], ['Respaldo', 'Diario y cifrado']], alert: 'Aviso por Telegram', bad: 'El kit de distribución quedó bajo el piso: perdés {x} por venta.', ok: 'El kit de distribución deja {x} por venta. No hay nada que avisar.' },
+  story: {
+    h: 'Me llamaron para cargar promociones y terminé haciendo el sistema.',
+    p: 'Un concesionario de Fiat y BAIC de Rosario necesitaba a alguien que marcara las promociones de BAIC en MercadoLibre. Cuando llegué, esa cuenta todavía no existía. Desde diciembre de 2026 trabajo con ellos de forma independiente.',
+    rows: [
+      ['Pregunté', 'Cada persona conocía una parte. Hablé con el gerente de servicio, con quien lleva MercadoLibre en Fiat y con quien maneja el stock, y fui uniendo lo que sabía cada uno.'],
+      ['Ordené', 'Cómo se fija un precio, qué cobra MercadoLibre, de dónde sale el stock y quién despacha. También coordiné la creación de la cuenta de BAIC.'],
+      ['Construí', 'Argos, para Fiat y BAIC. Comparé su cálculo de precios con tres meses de ventas reales antes de confiar en él.'],
+      ['Sigue', 'La idea es empezar a usarlo en el trabajo diario en enero. Después viene Tiziphy, un sistema propio para publicar los repuestos de BAIC, que ya tiene el diseño escrito.'],
     ],
   },
-  projects: {
-    heading: 'Proyectos',
-    intro: 'Dos cosas que construí y siguen andando.',
-    agroapp: {
-      name: 'AgroApp',
-      summary: 'Conecta productores agropecuarios con contratistas rurales, con servicios a precio por hectárea.',
-      points: [
-        'Los contratistas publican servicios; los productores buscan los cercanos, solicitan trabajos y los valoran.',
-        'Un monorepo con una API REST tipada, un front end web y un único esquema de base de datos compartido.',
-        'Tests unitarios, de integración y end-to-end con Playwright. Todo el stack levanta con un solo docker compose.',
-      ],
-      credit: 'Proyecto en equipo para la materia DSW 2025 en la UTN Rosario, junto a Jeremías Costantini.',
-      links: [
-        { label: 'Abrir agroapp.dev', href: links.agroappLive, primary: true },
-        { label: 'Docs de la API', href: links.agroappApi },
-        { label: 'Código fuente', href: links.agroappRepo },
-      ],
-      visual: { ...img.agroappApi, mobile: img.agroappApiMobile, label: 'api.agroapp.dev/docs', alt: 'Documentación de la API de AgroApp en Swagger: versión 2.0.0, autenticación con JWT y endpoints como POST /auth/login y GET /auth/me.' },
-    },
-    homelab: {
-      name: 'Homelab',
-      summary: 'Mi propia infraestructura, en una all-in-one reciclada de 2014 con un Celeron J1800 y 4 GB de RAM.',
-      points: [
-        'DNS privado para toda la casa, bloqueando 240.687 dominios de publicidad y rastreo.',
-        'HTTPS para cada servicio con una autoridad certificante propia. AgroApp corre detrás, sin puertos expuestos.',
-        'Alertas en el celular cuando algo se rompe, y cada caída real queda diagnosticada y documentada en el repo.',
-      ],
-      credit: 'Proyecto personal, en construcción.',
-      outage: {
-        heading: 'Una caída, de principio a fin',
-        summary: 'Se cayó el DNS para todos los dispositivos de la casa. Pi-hole ignoraba en silencio el tráfico normal de la red; lo arregló un ajuste, que ahora quedó fijado en la configuración.',
-        more: 'Ver los cuatro pasos',
-        steps: [
-          ['Síntoma', 'Todos los dispositivos de la red de casa daban timeout en el DNS.'],
-          ['Descartado', 'Un DNS manual en el cliente, el aislamiento de clientes del router (tcpdump mostraba que los paquetes llegaban) y las reglas NAT de Docker.'],
-          ['Causa', 'Pi-hole arranca con listeningMode LOCAL, que descarta en silencio las consultas que no considera locales, incluido el tráfico normal de la LAN que pasa por el NAT de Docker. El log de FTL lo decía: “ignoring query from non-local network”.'],
-          ['Solución', 'Pasé a listeningMode ALL y lo dejé fijado en el compose para que sobreviva a recrear el container.'],
-        ] as [string, string][],
-      },
-      states: { running: 'Andando', next: 'Próximo', planned: 'Planeado' },
-      servicesLabel: 'andando',
-      services,
-      links: [
-        { label: 'Leer el caso completo', href: links.homelabWriteup },
-        { label: 'Código fuente', href: links.homelabRepo },
-      ],
-      visuals: [
-        { ...img.pihole, mobile: img.piholeMobile, label: 'pihole', tag: '240.687 bloqueados', alt: 'Panel de Pi-hole: 46.019 consultas, 5.948 bloqueadas, 240.687 dominios en listas.' },
-        { ...img.portainer, mobile: undefined, label: 'portainer', tag: '6 stacks', alt: 'Lista de stacks en Portainer: agroapp, caddy, pihole, portainer, samba y uptime-kuma.' },
-      ],
-    },
+  lab: {
+    h: 'El servidor es una PC de 2014 que reciclé.',
+    p: 'Es una Lenovo con 4 GB de memoria. Ahí corren Argos y AgroApp. También filtra la publicidad en toda la casa y me avisa al celular cuando un servicio deja de responder.',
+    incidentH: 'Toqué Pi-hole y se cayó AgroApp',
+    incident: [['19:48:00', 'Recreo Pi-hole, que resuelve los nombres de la red, y deja de responder.'], ['19:48:03', 'Cae AgroApp. La aplicación anda bien, pero nadie encuentra su nombre.'], ['19:49:03', 'AgroApp vuelve.'], ['19:50:00', 'Vuelve Pi-hole.']],
+    imgAlt: 'Registro real de Uptime Kuma con las caídas y vueltas de Pi-hole y AgroApp del 25 de septiembre.',
+    after: 'Pasó el 25 de septiembre. Las caídas quedan escritas en el repositorio, con la causa y el arreglo.',
+    link: 'Leer los diagnósticos',
   },
-  skills: {
-    heading: 'Habilidades y formación',
-    intro: 'Agrupadas según dónde las podés ver funcionando.',
-    groups: [
-      { name: 'AgroApp', proof: 'Hice una app full-stack con', items: ['TypeScript', 'React', 'Node.js + Express', 'Prisma + MySQL', 'Vite + Tailwind CSS', 'Playwright', 'Git'] },
-      { name: 'Homelab', proof: 'Corro mis propios servidores con', items: ['Linux (Ubuntu Server)', 'Docker + Compose', 'DNS: Pi-hole, Unbound', 'Caddy', 'Uptime Kuma', 'Shell'] },
-      { name: 'UTN Rosario', proof: 'Ingeniería en Sistemas de Información, materias cursadas', items: ['Bases de datos', 'Sistemas operativos', 'Redes', 'Análisis y diseño de sistemas', 'Programación orientada a objetos'] },
-    ],
+  aero: {
+    h: 'AeroEB junta los vuelos de varias aerolíneas.',
+    p: 'Los pasajeros buscan, comparan y reservan; cada aerolínea carga sus vuelos y promociones, y un administrador las aprueba. El pago es simulado. Lo hicimos entre cuatro para la UTN, en PHP y sin frameworks.',
+    p2: 'Sus 74 páginas pasan el validador del W3C sin errores y los controles automáticos de accesibilidad AA.',
+    tabs: ['Vuelos', 'Inicio', 'Aerolíneas'], tabsLabel: 'Pantallas de AeroEB',
+    alts: ['Listado de vuelos de AeroEB con precio, asientos y filtros.', 'Inicio de AeroEB con el buscador de vuelos.', 'Aerolíneas adheridas a AeroEB.'],
+    open: 'Abrir AeroEB', code: 'Ver el código',
   },
-  contact: {
-    heading: '¿Buscás un perfil junior?',
-    lead: 'Busco mi primer trabajo en software o infraestructura. Escribime por un puesto, una entrevista o cualquier cosa de esta página.',
+  agro: {
+    h: 'AgroApp une productores y contratistas.',
+    p: 'El contratista publica siembra, cosecha o pulverización con su precio por hectárea. El productor busca cerca de su campo, pide el trabajo y después lo califica. La hice con Jeremías Costantini para la UTN, con tests unitarios, de integración y de punta a punta.',
+    tech: 'TypeScript, React, Prisma y MySQL', alt: 'Catálogo de AgroApp con datos de ejemplo: siembra a $ 45.000 por hectárea, cosecha a $ 60.000 y otros servicios.', tabs: ['Catálogo', 'Precio', 'Solicitudes'],
+    order: { h: 'Siembra directa de soja', rows: [['50 ha', '45000', '2250000'], ['40 bolsas de semilla', '38000', '1520000']], total: 'Total del pedido', sum: '3770000' },
+    req: { caption: 'Solicitudes de ejemplo de AgroApp', head: ['Servicio', 'Campo', 'Estado'], rows: [['Siembra directa de soja', '50 ha', 'Pendiente'], ['Cosecha de maíz', '85 ha', 'Aceptada'], ['Pulverización terrestre', '210 ha', 'Completada'], ['Confección de rollos', '60 ha', 'Rechazada']] },
+    open: 'Abrir AgroApp', code: 'Ver el código', wait: 'La primera carga puede tardar unos 30 segundos.',
   },
-  footer: { place: 'Rosario, Argentina', built: 'Hecho con Astro.' },
-  ogAlt: 'Tiziano Messina, estudiante de Ingeniería en Sistemas de Información en la UTN Rosario, buscando su primer trabajo junior.',
+  me: {
+    h: 'Soy Tiziano Messina.',
+    p: 'Tengo {age} años y vivo en Rosario. Estudio Ingeniería en Sistemas de Información en la UTN y me recibo en 2027. Construí Argos y también mantengo el servidor donde corre. Si algo se cae, el aviso me llega a mí.',
+    alt: 'Tiziano Messina, de remera negra, delante de una pared amarilla.',
+  },
+  doors: {
+    job: { h: '¿Buscás un perfil junior?', p: 'Busco mi primer puesto en desarrollo o infraestructura, remoto, híbrido o presencial en Rosario. Uso TypeScript, React, Node, SQL y Docker. Mi inglés es B2.', a: 'Escribime por el puesto', s: 'Puesto junior' },
+    biz: { h: '¿Tu negocio necesita un sistema?', p: 'Argos empezó con preguntas sobre cómo trabaja un concesionario. Contame qué hacés hoy a mano o en planillas y te digo si lo puedo resolver.', a: 'Contame qué necesitás', s: 'Un sistema para mi negocio' },
+  },
+  form: {
+    why: 'Me escribís por', job: 'Un puesto', biz: 'Un sistema',
+    jobH: 'Contame del puesto.', bizH: 'Contame qué necesitás.',
+    side: 'Te respondo yo, al mail que me dejes.',
+    name: 'Tu nombre', email: 'Tu mail',
+    jobMsg: 'De qué se trata el puesto', bizMsg: 'Qué hacés hoy a mano o en planillas',
+    send: 'Enviar mensaje', sending: 'Enviando…',
+    ok: 'Listo, me llegó tu mensaje. Te respondo a {mail}.',
+    fail: 'No se pudo enviar. Tu mensaje sigue acá: probá de nuevo o escribime por LinkedIn.',
+    viaLinkedin: 'Escribime por LinkedIn', note: 'Uso tus datos solo para responderte. El mensaje pasa por Web3Forms, que guarda una copia.',
+  },
+  foot: 'Rosario, Argentina',
 };
 
-export const content: Record<Lang, Content> = { en, es };
+const en: typeof es = {
+  htmlLang: 'en',
+  locale: 'en_US',
+  ogAlt: 'I build the whole system. Tiziano Messina, systems engineering student in Rosario, Argentina, with the four layers of Argos pulled apart.',
+  title: 'Tiziano Messina · I build the whole system',
+  description: 'Tiziano Messina, Information Systems Engineering student at UTN Rosario, Argentina. I build complete systems, from the screen to the server. Argos, AeroEB, AgroApp and my homelab.',
+  skip: 'Skip to content',
+  nav: { work: 'Projects', me: 'About me', write: 'Contact', other: 'Español', otherLang: 'es-AR' },
+  h1: 'I build the whole system.',
+  lead: 'This is Argos. I built it so a car dealership can see which of its online listings are losing money.',
+  who: 'I’m Tiziano, a systems engineering student in Rosario, Argentina. I’m looking for my first development or infrastructure role, and I also build systems for businesses.',
+  sample: 'Sample data',
+  picker: 'Layer in front',
+  open: 'Take Argos apart',
+  layers: [
+    { id: 'pantalla', tag: 'React', name: 'What you see', text: 'The dealership sells on MercadoLibre, Latin America’s largest online marketplace. Every day Argos checks stock, prices, promotions and ads, then lists what to fix first.', tech: 'React and TypeScript' },
+    { id: 'reglas', tag: 'Express and TypeScript', name: 'What it decides', text: 'A sale can lose money without anyone noticing. Move the price and see what is left after cost, taxes, commission, shipping and ads.', tech: 'Express and TypeScript' },
+    { id: 'datos', tag: 'PostgreSQL', name: 'What it remembers', text: 'It saves a full copy of listings, prices and sales every day, so you can look back and see what changed and when.', tech: 'PostgreSQL' },
+    { id: 'servidor', tag: 'My homelab', name: 'Where it runs', text: 'On a computer in my house. You reach it through an encrypted tunnel with two-factor login, and it’s backed up every day.', tech: 'Docker, Caddy and Cloudflare Tunnel' },
+  ],
+  panelAlt: 'Argos home screen in Spanish with sample data: 12 listings lose money today, and a to-do list to fix them.',
+  visit: 'See the Argos landing page',
+  calc: { price: 'Sale price', item: 'Timing belt kit', parts: ['Cost', 'VAT', 'Commission', 'Shipping', 'Ads', 'Taxes'], left: 'You keep', lose: 'You lose', note: 'Sample numbers' },
+  data: { head: ['Day (sample)', 'Price', 'Result'], days: ['3 days ago', '2 days ago', 'Yesterday', 'Today, at your price'], caption: 'Price and result of the timing belt kit, with sample numbers' },
+  server: { rows: [['Entry point', 'Cloudflare Tunnel and Caddy'], ['Application', 'Argos on Docker'], ['Database', 'PostgreSQL'], ['Backup', 'Daily and encrypted']], alert: 'Telegram alert', bad: 'The timing belt kit is below its floor price: you lose {x} per sale.', ok: 'The timing belt kit makes {x} per sale. Nothing to report.' },
+  story: {
+    h: 'They called me to load promotions. I ended up building the system.',
+    p: 'A Fiat and BAIC dealership in Rosario needed someone to set up BAIC’s promotions on MercadoLibre. When I got there, that account didn’t exist yet. I’ve been working with them as an independent developer since December 2026.',
+    rows: [
+      ['I asked', 'Each person knew one part. I talked to the service manager, the person who runs MercadoLibre for Fiat and the one who handles stock, and pieced together what each of them knew.'],
+      ['I mapped it', 'How a price is set, what MercadoLibre charges, where stock figures come from and who ships. I also coordinated getting the BAIC account created.'],
+      ['I built it', 'Argos, for both Fiat and BAIC. I checked its price calculations against three months of real sales before trusting them.'],
+      ['What’s next', 'The plan is to start using it in daily work in January. Then comes Tiziphy, our own system for listing BAIC parts, which already has a written design.'],
+    ],
+  },
+  lab: {
+    h: 'The server is a 2014 PC I put back to work.',
+    p: 'It’s a Lenovo with 4 GB of memory, and it runs Argos and AgroApp. It also blocks ads for the whole house and messages my phone when a service stops responding.',
+    incidentH: 'I touched Pi-hole and AgroApp went down',
+    incident: [['19:48:00', 'I recreate Pi-hole, which resolves names on the network, and it stops responding.'], ['19:48:03', 'AgroApp goes down. The app is fine, but nothing can find its name.'], ['19:49:03', 'AgroApp comes back.'], ['19:50:00', 'Pi-hole comes back.']],
+    imgAlt: 'Real Uptime Kuma log showing Pi-hole and AgroApp going down and coming back on September 25.',
+    after: 'That was September 25. Outages are written up in the repository, with the cause and the fix (in Spanish).',
+    link: 'Read the write-ups',
+  },
+  aero: {
+    h: 'AeroEB brings several airlines’ flights together.',
+    p: 'Passengers search, compare and book. Each airline manages its own flights and promotions, and an administrator approves the promotions. Payment is simulated. Four of us built it for a university course, in PHP with no frameworks.',
+    p2: 'All 74 pages pass the W3C validator with no errors, plus automated AA accessibility checks.',
+    tabs: ['Flights', 'Home', 'Airlines'], tabsLabel: 'AeroEB screens',
+    alts: ['AeroEB flight list with price, seats and filters.', 'AeroEB home page with the flight search.', 'Airlines listed on AeroEB.'],
+    open: 'Open AeroEB', code: 'See the code',
+  },
+  agro: {
+    h: 'AgroApp links farmers and contractors.',
+    p: 'Contractors list sowing, harvesting or spraying at a price per hectare. Farmers search near their fields, request the job and rate it afterwards. I built it with Jeremías Costantini for a university course, with unit, integration and end-to-end tests.',
+    tech: 'TypeScript, React, Prisma and MySQL', alt: 'AgroApp catalogue in Spanish with sample data: sowing at 45,000 pesos per hectare, harvesting at 60,000 and other services.', tabs: ['Catalogue', 'Price', 'Requests'],
+    order: { h: 'No-till soybean sowing', rows: [['50 ha', '45000', '2250000'], ['40 bags of seed', '38000', '1520000']], total: 'Order total', sum: '3770000' },
+    req: { caption: 'Sample AgroApp requests', head: ['Service', 'Field', 'Status'], rows: [['No-till soybean sowing', '50 ha', 'Pending'], ['Corn harvest', '85 ha', 'Accepted'], ['Ground spraying', '210 ha', 'Completed'], ['Hay baling', '60 ha', 'Rejected']] },
+    open: 'Open AgroApp', code: 'See the code', wait: 'The first load can take about 30 seconds.',
+  },
+  me: {
+    h: 'I’m Tiziano Messina.',
+    p: 'I’m {age} and I live in Rosario, Argentina. I study Information Systems Engineering at UTN, the national technological university, and graduate in 2027. I built Argos and I also look after the server it runs on. If something goes down, I’m the one who gets the alert.',
+    alt: 'Tiziano Messina in a black T-shirt, in front of a yellow wall.',
+  },
+  doors: {
+    job: { h: 'Hiring a junior?', p: 'I’m looking for my first role in development or infrastructure: remote, hybrid or on-site in Rosario. I use TypeScript, React, Node, SQL and Docker. My English is B2.', a: 'Tell me about the role', s: 'Junior role' },
+    biz: { h: 'Does your business need a system?', p: 'Argos started with questions about how a dealership works. Tell me what you do by hand or in spreadsheets today, and I’ll tell you if I can fix it.', a: 'Tell me what you need', s: 'A system for my business' },
+  },
+  form: {
+    why: 'You’re writing about', job: 'A role', biz: 'A system',
+    jobH: 'Tell me about the role.', bizH: 'Tell me what you need.',
+    side: 'I’ll reply myself, to the address you leave.',
+    name: 'Your name', email: 'Your email',
+    jobMsg: 'What the role is about', bizMsg: 'What you do by hand or in spreadsheets today',
+    send: 'Send message', sending: 'Sending…',
+    ok: 'Thanks, I got your message. I’ll reply to {mail}.',
+    fail: 'It couldn’t be sent. Your message is still here: try again or message me on LinkedIn.',
+    viaLinkedin: 'Message me on LinkedIn', note: 'I only use your details to reply. Messages go through Web3Forms, which keeps a copy.',
+  },
+  foot: 'Rosario, Argentina',
+};
+
+export const content: Record<Lang, typeof es> = { es, en };
