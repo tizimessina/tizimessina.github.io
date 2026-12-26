@@ -100,6 +100,7 @@ const es = {
     p: [
       'Tengo {age} años y vivo en Rosario. Estudio <b>Ingeniería en Sistemas de Información</b> en la UTN y <b>me recibo en 2027</b>.',
       'En la facultad hice <b>AgroApp</b> y <b>AeroEB</b>, los dos en equipo. Por mi cuenta armé un <b>homelab</b> y construí <b>Argos</b>, que es para un concesionario.',
+      'En octubre de 2026 compartimos el <b>segundo puesto entre 13 equipos</b> en <a href="https://tecnohack26.vercel.app/">TecnoHack</a>, de la UTN Rosario. Con Ola propusimos cómo sacar los camiones del centro en hora pico.',
     ],
     alt: 'Tiziano Messina, de remera negra, delante de una pared amarilla.',
   },
@@ -193,6 +194,7 @@ const en: typeof es = {
     p: [
       'I’m {age} and I live in Rosario, Argentina. I study <b>Information Systems Engineering</b> at UTN, the national technological university, and <b>graduate in 2027</b>.',
       'At university I built <b>AgroApp</b> and <b>AeroEB</b>, both as part of a team. On my own I set up a <b>homelab</b> and built <b>Argos</b>, which is for a car dealership.',
+      'In October 2026 my team tied for <b>second place out of 13</b> at <a href="https://tecnohack26.vercel.app/">TecnoHack</a>, a hackathon at UTN Rosario. Our idea, Ola, was a way to keep trucks out of downtown at rush hour.',
     ],
     alt: 'Tiziano Messina in a black T-shirt, in front of a yellow wall.',
   },
