@@ -15,7 +15,7 @@ p{text-wrap:pretty;max-width:34em}a{color:inherit}
 .btn{display:inline-flex;align-items:center;white-space:nowrap;min-height:3.5rem;padding:0 1.6rem;border-radius:.7rem;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;transition:background-color .25s,color .25s}
 .btn:hover{background:var(--cobalt)}.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--yellow)}.btn.small{min-height:2.75rem;padding:0 1.1rem;font-size:1.0625rem}
 .link{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;text-decoration-thickness:2px;text-underline-offset:.3em}.link:hover{text-decoration-thickness:4px}
-.ico{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;color:var(--ink);transition:color .25s}.ico svg{width:1.875rem;height:1.875rem;fill:currentColor}.ico:hover{color:var(--cobalt)}.icos{display:inline-flex}
+.ico{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;color:var(--ink);transition:color .25s}.ico svg{width:1.875rem;height:1.875rem;fill:currentColor}.ico:hover{color:var(--cobalt)}.icos{display:inline-flex}.more{display:flex;flex-wrap:wrap;column-gap:1.5rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-top:2rem}
 .tech{font-weight:600;margin-top:1rem}
 

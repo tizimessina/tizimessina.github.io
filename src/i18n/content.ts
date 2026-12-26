@@ -5,7 +5,7 @@ export type Lang = 'en' | 'es';
 export const BIRTH_DATE = '2005-05-02';
 
 export const links = {
-  linkedin: 'https://www.linkedin.com/in/tizianomessina/',
+  linkedin: 'https://www.linkedin.com/in/tizimessina/',
   github: 'https://github.com/tizimessina',
   homelabRepo: 'https://github.com/tizimessina/homelab',
   argos: 'https://meli.tga-system.com.ar',
@@ -40,6 +40,7 @@ const es = {
   lead: 'Estudio Ingeniería en Sistemas y hago el sistema entero, de la pantalla al servidor.',
   who: 'Busco mi primer puesto en desarrollo, infraestructura, cloud o IA. También hago sistemas para negocios.',
   seeArgos: 'Mirá Argos, uno de mis proyectos',
+  cv: { label: 'Descargar CV', file: 'Tiziano-Messina-CV.pdf' },
   sample: 'Datos de ejemplo',
   made: ['Arquitectura', 'Stack'],
   picker: 'Capa al frente',
@@ -132,6 +133,7 @@ const en: typeof es = {
   lead: 'I study systems engineering and I build the whole system, from the screen to the server.',
   who: 'I’m looking for my first role in development, infrastructure, cloud or AI. I also build systems for businesses.',
   seeArgos: 'See Argos, one of my projects',
+  cv: { label: 'Download résumé', file: 'Tiziano-Messina-Resume.pdf' },
   sample: 'Sample data',
   made: ['Architecture', 'Stack'],
   picker: 'Layer in front',
