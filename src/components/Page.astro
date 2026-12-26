@@ -54,8 +54,8 @@ const money = (n: string) => `${lang === 'en' ? 'ARS' : '$'}\u00a0${Number(n).to
       <nav>
         <a class="work" href="#pantalla">{t.nav.work}</a>
         <a class="wide" href="#sobre-mi">{t.nav.me}</a>
-        <a href={other} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={t.nav.other}><span class="full">{t.nav.other}</span><span class="abbr">{t.nav.other.slice(0, 2).toUpperCase()}</span></a>
-        <a class="btn small" href="#contacto">{t.nav.write}</a>
+        <a class="btn small" href="#formulario">{t.nav.write}</a>
+        <span class="langs"><span class="here" aria-current="true">{lang.toUpperCase()}</span><a class="lang" href={other} hreflang={t.nav.otherLang} lang={t.nav.otherLang} aria-label={`${t.nav.other} (${t.nav.otherLang.slice(0, 2).toUpperCase()})`}>{t.nav.otherLang.slice(0, 2).toUpperCase()}</a></span>
       </nav>
     </header>
 
@@ -64,18 +64,23 @@ const money = (n: string) => `${lang === 'en' ? 'ARS' : '$'}\u00a0${Number(n).to
         <div class="steps">
           <div class="step first" data-step>
             <h1>{t.h1}</h1>
-            <p>{t.lead}</p>
-            <p class="iam">{t.who}</p>
+            <p class="que">{t.lead}</p>
+            <p>{t.who}</p>
             <div class="actions">
-              <a class="btn" href="#pantalla">{t.open}</a>
-              <a class="btn light" href="#contacto">{t.nav.write}</a>
+              <a class="btn" href="#formulario">{t.nav.write}</a>
+              <a class="btn light" href="#sobre-mi">{t.nav.me}</a>
+              <span class="icos"><a class="ico" href={links.linkedin} aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="ico" href={links.github} aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></span>
             </div>
+            <a class="link" href="#pantalla">{t.seeArgos}</a>
           </div>
           {t.layers.map((l, i) => (
             <div class="step" id={l.id} data-step>
               <h2>{l.name}</h2>
               <p>{l.text}</p>
-              <p class="tech">{l.tech}</p>
+              <dl class="made">
+                <div><dt>{t.made[0]}</dt><dd>{l.arch}</dd></div>
+                <div><dt>{t.made[1]}</dt><dd>{l.tech}</dd></div>
+              </dl>
               {i === 0 && links.argos && <a class="link" href={links.argos}>{t.visit}</a>}
             </div>
           ))}
@@ -143,15 +148,15 @@ const money = (n: string) => `${lang === 'en' ? 'ARS' : '$'}\u00a0${Number(n).to
 
       <section class="lab" id="homelab">
         <div class="wrap">
-          <h2>{t.lab.h}</h2>
-          <p class="lead">{t.lab.p}</p>
-          <div class="incident">
-            <img src={`${base}img/homelab-status.webp`} width="726" height="432" alt={t.lab.imgAlt} loading="lazy" />
-            <div>
-              <h3>{t.lab.incidentH}</h3>
-              <ol>{t.lab.incident.map(([h, x]) => <li><time>{h}</time><span>{x}</span></li>)}</ol>
-              <p>{t.lab.after} <a class="link" href={links.homelabRepo}>{t.lab.link}</a></p>
-            </div>
+          <div>
+            <ul class="face">{t.lab.parts.map(([k, v]) => <li><b>{k}</b><span>{v}</span></li>)}</ul>
+            <div class="foot" aria-hidden="true"></div>
+          </div>
+          <div>
+            <h2>{t.lab.h}</h2>
+            <p class="lead">{t.lab.p}</p>
+            <dl>{t.lab.specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <a class="link" href={links.homelabRepo}>{t.lab.link}</a>
           </div>
         </div>
       </section>
@@ -212,22 +217,15 @@ const money = (n: string) => `${lang === 'en' ? 'ARS' : '$'}\u00a0${Number(n).to
 
       <section class="me" id="sobre-mi">
         <div class="wrap">
-          <img src={`${base}img/me.webp`} width="880" height="1100" alt={t.me.alt} loading="lazy" />
+          <div class="photo"><img src={`${base}img/me.webp`} width="880" height="1100" alt={t.me.alt} loading="lazy" /><span class="borde"><span class="paseo"><svg class="bicho" viewBox="0 0 72 46" aria-hidden="true"><g fill="#59351f"><rect class="pa" x="14" y="31" width="7" height="15" rx="3"/><rect class="pb" x="23" y="31" width="7" height="15" rx="3"/><rect class="pa" x="37" y="31" width="7" height="15" rx="3"/><rect class="pb" x="45" y="31" width="7" height="15" rx="3"/></g><path fill="#8a5632" d="M8 27C8 14 19 9 31 10c5 0 9-2 13-5 5-4 13-3 18 0 6 3 8 8 7 13-1 4-5 5-10 5-3 0-4 2-5 5-2 6-7 9-15 9H20C12 37 8 34 8 27z"/><path fill="#59351f" d="M45 6c-1-4 5-6 7-2l-1 5zM64 9c4 1 6 5 5 9-1 2-3 3-5 3z"/><circle cx="56" cy="10" r="1.9" fill="#0b1b33"/></svg></span></span></div>
           <div>
+            <p class="orden" aria-hidden="true">$ whoami<span class="cursor">_</span></p>
             <h2>{t.me.h}</h2>
-            <p>{t.me.p.replace('{age}', String(ageOn(new Date())))}</p>
+            <div class="bio">{t.me.p.map((p) => <p set:html={p.replace('{age}', String(ageOn(new Date())))} />)}</div>
+            <dl>{t.doors.job.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            <div class="actions"><a class="btn" href="#formulario" data-why="job">{t.doors.job.a}</a><a class="btn light" href="#formulario" data-why="biz">{t.doors.biz.a}</a><span class="icos"><a class="ico" href={links.linkedin} aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="ico" href={links.github} aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></span></div>
           </div>
         </div>
-      </section>
-
-      <section class="doors" id="contacto">
-        {[t.doors.job, t.doors.biz].map((d, i) => (
-          <div class="door">
-            <h2>{d.h}</h2>
-            <p>{d.p}</p>
-            <div class="actions"><a class="btn" href="#formulario" data-why={i === 0 ? 'job' : 'biz'}>{d.a}</a>{i === 0 && <><a class="link" href={links.linkedin}>LinkedIn</a><a class="link" href={links.github}>GitHub</a></>}</div>
-          </div>
-        ))}
       </section>
 
       <section class="write" id="formulario">
@@ -259,13 +257,12 @@ const money = (n: string) => `${lang === 'en' ? 'ARS' : '$'}\u00a0${Number(n).to
           <button class="btn" type="submit" data-send>{f.send}</button>
           <p class="status" role="status" data-status></p>
           <a class="link" href={links.linkedin} data-instead hidden>{f.viaLinkedin}</a>
-          <p class="note">{f.note}</p>
         </form>
       </section>
     </main>
 
     <footer>
-      <span>{t.foot}</span>
+      <span>© 2027 Tiziano Messina<small>{t.foot}</small></span>
       <span><a href="#formulario">{t.nav.write}</a><a href={links.linkedin}>LinkedIn</a><a href={links.github}>GitHub</a></span>
     </footer>
     <script src="../scripts/main.ts"></script>
