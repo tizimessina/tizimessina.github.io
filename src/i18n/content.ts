@@ -95,7 +95,7 @@ const es = {
     open: 'Abrir AgroApp', code: 'Ver el código', wait: 'La primera carga puede tardar unos 30 segundos.',
   },
   me: {
-    h: 'Soy Tiziano Messina.',
+    h: 'Un poco más sobre mí.',
     p: [
       'Tengo {age} años y vivo en Rosario. Estudio <b>Ingeniería en Sistemas de Información</b> en la UTN y <b>me recibo en 2027</b>.',
       'En la facultad hice <b>AgroApp</b> y <b>AeroEB</b>, los dos en equipo. Por mi cuenta armé un <b>homelab</b> y construí <b>Argos</b>, que es para un concesionario.',
@@ -187,7 +187,7 @@ const en: typeof es = {
     open: 'Open AgroApp', code: 'See the code', wait: 'The first load can take about 30 seconds.',
   },
   me: {
-    h: 'I’m Tiziano Messina.',
+    h: 'A bit more about me.',
     p: [
       'I’m {age} and I live in Rosario, Argentina. I study <b>Information Systems Engineering</b> at UTN, the national technological university, and <b>graduate in 2027</b>.',
       'At university I built <b>AgroApp</b> and <b>AeroEB</b>, both as part of a team. On my own I set up a <b>homelab</b> and built <b>Argos</b>, which is for a car dealership.',
